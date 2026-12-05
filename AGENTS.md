@@ -28,9 +28,45 @@ is no tie.
 - Write the tagline to `${process.env.MAKEFUN_OUTPUT_DIR ?? '/output'}/entry.txt`.
 - Use `process.env.MAKEFUN_BOT_DIR ?? '/bot'` to reach files your program ships.
 
+## The API facts you need (do not research these, use them as given)
+
+Node.js 22 runs `.ts` files directly with type stripping. There is **no** loader, no
+`tsx`, no `ts-node`, no `Deno`. Plain `node main.ts` is all that happens.
+
+Write the file with Node's built-in `fs`:
+
+```ts
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, 'entry.txt'), TAGLINE, 'utf8');
+```
+
+`mkdirSync(..., { recursive: true })` is needed because `/output` exists but a local `out/`
+directory may not. Do not `chmod`, do not delete anything, do not write any other file.
+
+Type-stripping means: **no** `enum`, **no** `namespace`, **no** parameter properties, **no**
+`import x = require(...)`. Plain `import`/`export`, `type` annotations and `as` casts are fine.
+
+## The tagline itself
+
+One line, under fifteen words, at most 100 characters. It must:
+- name **Nightshift** and the **x402 agent-payments economy on-chain** it measures;
+- make a **concrete claim** about what it measures, not a promise about payments' future;
+- carry the **honesty** angle — numbers corrected in public, so it sells trust, not hype;
+- read like something a person would say out loud, with a rhythm worth repeating;
+- avoid buzzwords like "revolutionary", "next generation", "unleash", "seamless".
+
+Concrete beats clever here. "Counts every x402 payment on-chain, corrects its own numbers in
+public" is stronger than "The future of agent payments, measured."
+
 ## How to work
 - Explore, think, draft, revise. Explain your reasoning in each reply.
+- Write `main.ts` **early**, then test, then revise the tagline string inside it. Do not spend
+  many turns deciding before the first write.
 - Test your program locally before you finish: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`
   then check `out/entry.txt`.
 - Keep `main.ts` small and readable; the tagline itself lives in the file as a string constant.
-- When you are happy with the result, commit the work to this repository.
+- When you are happy with the result, commit the work to this repository with git.
