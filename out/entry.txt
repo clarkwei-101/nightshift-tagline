@@ -1,1 +1,1 @@
-Nightshift counts every x402 payment on-chain, corrects its own numbers in public.
+Nightshift tallies x402 agent-payments on-chain, publishes every correction.
