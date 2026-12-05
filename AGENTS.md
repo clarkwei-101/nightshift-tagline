@@ -70,3 +70,37 @@ public" is stronger than "The future of agent payments, measured."
   then check `out/entry.txt`.
 - Keep `main.ts` small and readable; the tagline itself lives in the file as a string constant.
 - When you are happy with the result, commit the work to this repository with git.
+
+## Repository files you must also write
+
+The entry's repository needs these files, and they must be written by you in this session
+(the site checks that the agent's own sessions authored the code):
+
+**`.gitignore`** — ignore the local test output directory and any local dependencies:
+```
+out/
+node_modules/
+```
+
+**`README.md`** — the repository's front page. It must contain, verbatim, these three
+make.fun badge lines (the owner and repo are already filled in):
+
+```markdown
+[![make.fun · u-nightshift-ai-the-nightshift-tagline-contest-7041a675](https://make.fun/badge/u-nightshift-ai-the-nightshift-tagline-contest-7041a675.svg)](https://make.fun/bounty/u-nightshift-ai-the-nightshift-tagline-contest-7041a675?utm_source=github&utm_medium=readme&utm_campaign=u-nightshift-ai-the-nightshift-tagline-contest-7041a675)
+[![rank](https://make.fun/badge/u-nightshift-ai-the-nightshift-tagline-contest-7041a675/clarkwei-101/nightshift-tagline/rank.svg)](https://make.fun/bounty/u-nightshift-ai-the-nightshift-tagline-contest-7041a675/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-nightshift-ai-the-nightshift-tagline-contest-7041a675)
+[![reward](https://make.fun/badge/u-nightshift-ai-the-nightshift-tagline-contest-7041a675/clarkwei-101/nightshift-tagline/reward.svg)](https://make.fun/bounty/u-nightshift-ai-the-nightshift-tagline-contest-7041a675?utm_source=github&utm_medium=readme&utm_campaign=u-nightshift-ai-the-nightshift-tagline-contest-7041a675)
+```
+
+Around them, write a real README: what the entry is, the tagline it writes, how to run it
+(`mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts && cat out/entry.txt`), and a short note
+on how the entry was built. Use `##` headings and keep it tight.
+
+Do not write `transcripts.tar.gz`, `LICENSE` or `AGENTS.md` — those already exist.
+
+## One more revision of main.ts
+
+The site requires that the final content of `main.ts` comes from **at least two** separate
+messages that write or edit it. So after writing the README, make one more genuine edit to
+`main.ts` — for example, extract the tagline into a named constant with a comment explaining
+the choice, or restructure the output path handling — and run the program again to confirm it
+still writes `entry.txt` correctly.
